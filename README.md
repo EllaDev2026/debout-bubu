@@ -2,6 +2,13 @@
 
 Un réveil qui ne s'arrête que si on gagne un mini-jeu. Bubu, un lapin en feutrine, accompagne du coucher au lever.
 
+**Essayer l'app : https://debout-bubu.vercel.app**
+
+## L'installer sur son téléphone
+1. Ouvre le lien avec Chrome (Android) ou Safari (iPhone).
+2. Dans le menu du navigateur, touche « Ajouter à l'écran d'accueil ».
+3. La nuit, laisse la page ouverte et le téléphone branché : la version web ne sonne pas si elle est fermée.
+
 ## Voir l'app en deux clics
 Double-clique sur `Lancer Debout Bubu.command` : l'app s'ouvre dans Chrome.
 
