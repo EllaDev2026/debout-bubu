@@ -5,3 +5,4 @@ void volumeWeb(double volume) {}
 void arreterWeb() {}
 void ouvrirLien(String adresse) {}
 void recharger() {}
+void effetWeb(String son, double volume) {}

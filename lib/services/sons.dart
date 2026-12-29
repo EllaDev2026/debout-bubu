@@ -44,9 +44,11 @@ class SonsReels implements Sons {
   @override
   Future<void> arreterAlarme() => _essaie(() async { _sonne = false; if (surAndroid) { await canalAlarme.invokeMethod('arreter'); return; } if (_web) { _web = false; arreterWeb(); } await _alarme.stop(); });
   @override
-  Future<void> effet(String n) => _essaie(() => _effet.play(AssetSource('sons/$n.wav'), volume: .6));
+  Future<void> effet(String n) => _petit('sons/$n.wav', .6);
   @override
-  Future<void> ecouter(String s) => _essaie(() => _effet.play(AssetSource(Sonnerie.de(s).fichier), volume: .7));
+  Future<void> ecouter(String s) => _petit(Sonnerie.de(s).fichier, .7);
+  /// Dans un navigateur, tout passe par web/bubu.js : sinon l'iPhone en mode silencieux coupe le son.
+  Future<void> _petit(String f, double v) => _essaie(() async { if (kIsWeb) { effetWeb(f, v); } else { await _effet.play(AssetSource(f), volume: v); } });
   /// Le navigateur donne sa liste de voix en retard : on la redemande pendant 4 secondes.
   @override
   Future<List<String>> voix() async {
@@ -64,14 +66,15 @@ class SonsReels implements Sons {
   @override
   Future<void> dire(String p, {String? voix}) => _essaie(() async {
     final j = ++_jeton;
-    if (!_pret) { await _tts.setLanguage('fr-FR'); await _tts.setPitch(1.08); await _tts.setSpeechRate(kIsWeb ? .86 : .42); await _tts.awaitSpeakCompletion(true); _pret = true; }
+    if (!_pret) { await _tts.setLanguage('fr-FR'); await _tts.setPitch(1.08); await _tts.setSpeechRate(kIsWeb ? .86 : .42); await _tts.awaitSpeakCompletion(true); if (kIsWeb) _tts.setStartHandler(() { if (_sonne) _regle(_volume * .4); }); _pret = true; }
     // Le navigateur donne parfois sa liste de voix en retard : on la redemande tant qu'on n'a rien.
     final l = _langues.isEmpty || _voix == null ? await _lire() : trieVoix(_langues.entries.map((e) => (e.key, e.value)));
     final v = l.contains(voix) ? voix : l.firstOrNull;
     if (v != null && v != _voix) { await _tts.setVoice({'name': v, 'locale': _langues[v]!}); _voix = v; }
     await _tts.stop();
     // La sonnerie baisse pendant que Bubu parle, pour qu'on l'entende bien.
-    if (_sonne) await _regle(_volume * .25);
+    // Dans un navigateur, on attend que la voix parte vraiment : l'iPhone peut la bloquer.
+    if (_sonne && !kIsWeb) await _regle(_volume * .25);
     try { await _tts.speak(p).timeout(const Duration(seconds: 9), onTimeout: () => null); } finally { if (_sonne && j == _jeton) await _regle(_volume); }
   });
   @override

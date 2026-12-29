@@ -26,7 +26,7 @@ class Installer extends StatelessWidget {
       etape(2, Icons.ios_share_rounded, 'Touche le bouton Partager', 'Tu ne le vois pas ? Touche d\'abord les trois points.'),
       etape(3, Icons.add_box_outlined, 'Choisis « Sur l\'écran d\'accueil »', 'Fais défiler la liste pour le trouver, puis touche « Ajouter ».'),
       etape(4, Icons.touch_app_outlined, 'Ouvre Bubu avec sa nouvelle icône', 'Règle tes réveils ici : ceux de Safari ne suivent pas.'),
-      Carte(couleur: c.carte2, child: Text('La nuit, laisse Bubu ouvert, le téléphone branché et le son monté. L\'écran reste allumé tout seul. Sur iPhone, Bubu ne peut pas sonner s\'il est fermé.', style: TextStyle(color: c.texte, fontWeight: FontWeight.w700, fontSize: 15))),
+      Carte(couleur: c.carte2, child: Text('La nuit, laisse Bubu ouvert, le téléphone branché et le son monté. Avant de dormir, choisis ta sonnerie dans ton réveil : si tu l\'entends, tout va bien. L\'écran reste allumé tout seul. Sur iPhone, Bubu ne peut pas sonner s\'il est fermé.', style: TextStyle(color: c.texte, fontWeight: FontWeight.w700, fontSize: 15))),
       const SizedBox(height: 14),
     ];
     final android = [

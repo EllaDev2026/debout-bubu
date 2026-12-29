@@ -9,6 +9,7 @@ extension type _Bubu(JSObject _) implements JSObject {
   external bool sonner(String url, double volume);
   external void volume(double v);
   external void arreter();
+  external void effet(String url, double volume);
   external void ouvrir(String url);
   external void recharger();
 }
@@ -18,6 +19,7 @@ bool dejaInstalle() => _bubu.installe();
 void garderEcranAllume(bool oui, String son) => _bubu.veiller(oui, _adresse(son));
 bool sonnerWeb(String son, double volume) => _bubu.sonner(_adresse(son), volume);
 void volumeWeb(double volume) => _bubu.volume(volume);
+void effetWeb(String son, double volume) => _bubu.effet(_adresse(son), volume);
 void arreterWeb() => _bubu.arreter();
 void ouvrirLien(String adresse) => _bubu.ouvrir(adresse);
 void recharger() => _bubu.recharger();
