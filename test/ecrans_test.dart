@@ -1,4 +1,8 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:debout_bubu/ecrans/installer.dart';
+import 'package:debout_bubu/logique/mise_a_jour.dart';
+import 'package:debout_bubu/version.dart';
 import 'package:flutter/foundation.dart';
 import 'package:debout_bubu/jeux/catalogue.dart';
 import 'package:debout_bubu/logique/magasin.dart';
@@ -50,6 +54,18 @@ void main() {
   testWidgets('visite complète, nuit, grand téléphone', (t) => visite(t, heure: DateTime(2026, 12, 29, 21), taille: const Size(412, 915)));
   testWidgets('visite complète, texte agrandi', (t) => visite(t, texte: 1.3));
   testWidgets('bienvenue enregistre le prénom', (t) async { final b = await lance(t, accueil: false); await t.enterText(find.byType(TextField), 'Awa'); await va(t, find.text('Commencer')); expect(b.etat.reglages.prenom, 'Awa'); expect(find.text('Bonjour Awa'), findsOneWidget); await range(t, b); });
+  testWidgets('une nouvelle version en ligne se voit, et peut attendre', (t) async {
+    for (final (v, n) in [(null, 0), (versionApp, 0), (versionApp + 1, 1)]) {
+      final b = await lance(t); b.enLigne = v; b.heure = b.heure.add(const Duration(minutes: 6));
+      await b.conteneur.read(miseAJourProvider.notifier).verifie(); await passe(t); expect(find.text('Mettre à jour'), findsNWidgets(n));
+      if (n == 1) { await va(t, find.byTooltip('Plus tard')); expect(find.text('Mettre à jour'), findsNothing); }
+      await range(t, b);
+    }
+  });
+  test('le numéro de version est le même partout', () {
+    expect(jsonDecode(File('web/derniere-version.json').readAsStringSync())['version'], versionApp);
+    expect(File('pubspec.yaml').readAsStringSync(), contains(RegExp('^version: [0-9.]+\\+$versionApp\$', multiLine: true)));
+  });
   testWidgets('le guide d\'installation suit le téléphone', (t) async {
     aInstaller = true;
     for (final (p, n, oui, non) in [(TargetPlatform.iOS, 'iPhone', 'Sur iPhone', 'Sur Android'), (TargetPlatform.android, 'Android', 'Sur Android', 'Sur iPhone')]) {

@@ -32,11 +32,16 @@ android {
         versionName = flutter.versionName
     }
 
+    // La clé de signature doit rester la même : sans ça, Android refuse d'installer une mise à jour.
+    val cle = System.getenv("BUBU_CLE").orEmpty()
+    if (cle.isNotEmpty()) signingConfigs.create("bubu") {
+        storeFile = file(cle); keyAlias = "bubu"
+        storePassword = System.getenv("BUBU_MOT_DE_PASSE"); keyPassword = storePassword
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (cle.isNotEmpty()) "bubu" else "debug")
         }
     }
 }

@@ -10,6 +10,7 @@ extension type _Bubu(JSObject _) implements JSObject {
   external void volume(double v);
   external void arreter();
   external void ouvrir(String url);
+  external void recharger();
 }
 String _adresse(String son) => 'assets/assets/$son';
 
@@ -19,3 +20,4 @@ bool sonnerWeb(String son, double volume) => _bubu.sonner(_adresse(son), volume)
 void volumeWeb(double volume) => _bubu.volume(volume);
 void arreterWeb() => _bubu.arreter();
 void ouvrirLien(String adresse) => _bubu.ouvrir(adresse);
+void recharger() => _bubu.recharger();

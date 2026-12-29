@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:debout_bubu/donnees/depot.dart';
 import 'package:debout_bubu/logique/alarme.dart';
 import 'package:debout_bubu/logique/magasin.dart';
+import 'package:debout_bubu/logique/mise_a_jour.dart';
 import 'package:debout_bubu/main.dart';
 import 'package:debout_bubu/services/service_alarme.dart';
 import 'package:debout_bubu/services/sauvegarde.dart';
@@ -30,9 +31,9 @@ class FauxCoffre implements Coffre {
   @override Future<void> effacer(String c) async { _verifie(); contenu.remove(c); }
 }
 class Banc {
-  DateTime heure; final sons = SonsMuets(); final service = FauxService(); final depot = DepotMemoire(); final coffre = FauxCoffre();
+  DateTime heure; final sons = SonsMuets(); final service = FauxService(); final depot = DepotMemoire(); final coffre = FauxCoffre(); int? enLigne;
   Banc(this.heure);
-  late final conteneur = ProviderContainer(overrides: [depotProvider.overrideWithValue(depot), horlogeProvider.overrideWithValue(() => heure), sonsProvider.overrideWithValue(sons), coffreProvider.overrideWithValue(coffre), serviceAlarmeProvider.overrideWithValue(service)]);
+  late final conteneur = ProviderContainer(overrides: [depotProvider.overrideWithValue(depot), horlogeProvider.overrideWithValue(() => heure), sonsProvider.overrideWithValue(sons), coffreProvider.overrideWithValue(coffre), derniereVersionProvider.overrideWithValue(() async => enLigne), serviceAlarmeProvider.overrideWithValue(service)]);
   Etat get etat => conteneur.read(magasinProvider);
   Magasin get mag => conteneur.read(magasinProvider.notifier);
   AlarmeEnCours? get alarme => conteneur.read(alarmeProvider);

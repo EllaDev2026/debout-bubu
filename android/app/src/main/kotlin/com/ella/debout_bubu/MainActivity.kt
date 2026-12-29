@@ -42,6 +42,7 @@ class MainActivity : FlutterActivity() {
                     }
                     "volume" -> { Sonnerie.actuelle?.volume((appel.arguments as Double).toFloat()); reponse.success(null) }
                     "arreter" -> { Agenda.sonne(this, null); stopService(Intent(this, Sonnerie::class.java)); surVerrouillage(); reponse.success(null) }
+                    "ouvrir" -> { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(appel.arguments as String))); reponse.success(null) }
                     "autorisations" -> { autorisations(); reponse.success(null) }
                     else -> reponse.notImplemented()
                 }

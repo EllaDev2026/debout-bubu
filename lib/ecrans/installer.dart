@@ -1,11 +1,10 @@
 // Installer Bubu : les gestes à faire sur iPhone, et le fichier à télécharger sur Android.
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../logique/mise_a_jour.dart';
 import '../services/navigateur.dart';
 import '../theme.dart';
 import '../widgets/kit.dart';
-
-const lienAndroid = 'https://github.com/EllaDev2026/debout-bubu/releases/download/apk/debout-bubu.apk';
 
 /// Vrai seulement dans un navigateur, tant que Bubu n'est pas sur l'écran d'accueil.
 bool aInstaller = kIsWeb && !dejaInstalle();

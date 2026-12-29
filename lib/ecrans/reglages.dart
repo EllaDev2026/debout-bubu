@@ -5,6 +5,7 @@ import '../logique/alarme.dart';
 import '../logique/magasin.dart';
 import '../services/sauvegarde.dart';
 import '../theme.dart';
+import '../version.dart';
 import '../widgets/kit.dart';
 import 'accueil.dart';
 import 'installer.dart';
@@ -43,6 +44,7 @@ class EcranReglages extends ConsumerWidget {
         final ok = await showDialog<bool>(context: context, builder: (d) => AlertDialog(title: const Text('Tout effacer ?'), content: Text('Les réveils, les événements et les carottes seront effacés de ce téléphone. On ne peut pas revenir en arrière.${r.code == null ? '' : ' La copie en ligne, elle, reste : note d\'abord ton code ${r.code}.'}'), actions: [TextButton(onPressed: () => Navigator.pop(d, false), child: const Text('Annuler')), TextButton(onPressed: () => Navigator.pop(d, true), child: const Text('Tout effacer'))]));
         if (ok == true) { m.repartirDeZero(); if (context.mounted) message(context, 'C\'est effacé. On repart ensemble !'); }
       }, plein: false),
+      const SizedBox(height: 16), Text('Debout Bubu, version $versionApp', textAlign: TextAlign.center, style: TextStyle(color: c.doux, fontSize: 14.5)),
     ]);
   }
 }

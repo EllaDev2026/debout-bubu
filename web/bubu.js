@@ -31,6 +31,7 @@
     },
     volume: (v) => { if (gain) gain.gain.value = v; },
     arreter,
+    recharger: () => location.reload(),
     ouvrir: (url) => { window.open(url, '_blank', 'noopener'); },
   };
 })();
