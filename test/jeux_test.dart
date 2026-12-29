@@ -54,9 +54,9 @@ void main() {
     final b = await joue(t, 'ordre'); final l = t.widgetList(find.byWidgetPredicate((w) => w.key is ValueKey<String> && RegExp(r'^n\d+$').hasMatch((w.key as ValueKey<String>).value))).map((w) => int.parse((w.key as ValueKey<String>).value.substring(1))).toList()..sort(); expect(l.length, 16);
     await touche(t, k('n${l[5]}')); for (final n in l.take(15)) { await touche(t, k('n$n')); } expect(b.alarme!.phase, Phase.jeu); await touche(t, k('n${l[15]}')); await gagne(t, b);
   });
-  testWidgets('au bout de 3 minutes, on choisit un autre jeu à l\'écran', (t) async {
-    final b = await joue(t, 'mot'); for (var i = 0; i < 182; i++) { await t.pump(const Duration(seconds: 1)); } final p = b.alarme!.propositions; expect(p.length, 3);
-    await touche(t, find.text('Garder celui-ci')); expect(b.alarme!.jeu, 'mot'); for (var i = 0; i < 182; i++) { await t.pump(const Duration(seconds: 1)); } final q = b.alarme!.propositions; await touche(t, k('propose-${q[0]}')); expect(b.alarme!.jeu, q[0]); await range(t, b);
+  testWidgets('au bout d\'une minute, on choisit un autre jeu à l\'écran', (t) async {
+    final b = await joue(t, 'mot'); for (var i = 0; i < 62; i++) { await t.pump(const Duration(seconds: 1)); } final p = b.alarme!.propositions; expect(p.length, 3);
+    await touche(t, find.text('Garder celui-ci')); expect(b.alarme!.jeu, 'mot'); for (var i = 0; i < 62; i++) { await t.pump(const Duration(seconds: 1)); } final q = b.alarme!.propositions; await touche(t, k('propose-${q[0]}')); expect(b.alarme!.jeu, q[0]); await range(t, b);
   });
   testWidgets('Labyrinthe', (t) async {
     final b = await joue(t, 'labyrinthe'); final s = t.state<LabyrintheEtat>(find.byWidgetPredicate((w) => w.runtimeType.toString() == '_Laby')); final l = s.plan;

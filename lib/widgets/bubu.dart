@@ -89,29 +89,29 @@ class BulleDeBubu extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = context.c.nuit;
     return SizedBox(width: taille * 1.24, height: taille, child: Stack(alignment: Alignment.center, clipBehavior: Clip.none, children: [
-      Positioned.fill(child: CustomPaint(painter: _Verre(n, false))),
+      Positioned.fill(child: CustomPaint(painter: _Verre(n, false, context.c.ton))),
       Positioned(bottom: taille * .04, child: child),
-      Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _Verre(n, true)))),
+      Positioned.fill(child: IgnorePointer(child: CustomPaint(painter: _Verre(n, true, context.c.ton)))),
     ]));
   }
 }
 class _Verre extends CustomPainter {
-  final bool nuit, devant;
-  _Verre(this.nuit, this.devant);
+  final bool nuit, devant; final Ton ton;
+  _Verre(this.nuit, this.devant, this.ton);
   @override
   void paint(Canvas k, Size s) {
-    final o = s.center(Offset.zero), r = s.height * .47;
+    final o = s.center(Offset.zero), r = s.height * .47, peau = ton == Ton.peche;
     final anneau = Rect.fromCenter(center: o + Offset(0, r * .52), width: s.width, height: r * .72);
     void arc(double d) {
       final a = Paint()..style = PaintingStyle.stroke;
-      k.drawArc(anneau, d, pi, false, a..strokeWidth = r * .16..color = (nuit ? lavande : const Color(0xFFFFC9A8)).withValues(alpha: nuit ? .34 : .42)..maskFilter = MaskFilter.blur(BlurStyle.normal, r * .035));
-      k.drawArc(anneau, d, pi, false, a..strokeWidth = r * .1..maskFilter = null..color = (nuit ? const Color(0xFFD9B4E8) : const Color(0xFFFFDCC4)).withValues(alpha: .55));
+      k.drawArc(anneau, d, pi, false, a..strokeWidth = r * .16..color = (nuit ? lavande : peau ? const Color(0xFFFFC9A8) : ton.pale(.7)).withValues(alpha: nuit ? .34 : .42)..maskFilter = MaskFilter.blur(BlurStyle.normal, r * .035));
+      k.drawArc(anneau, d, pi, false, a..strokeWidth = r * .1..maskFilter = null..color = (nuit ? const Color(0xFFD9B4E8) : peau ? const Color(0xFFFFDCC4) : ton.pale(.5)).withValues(alpha: .55));
       k.drawArc(anneau.deflate(r * .045), d + .15, pi - .3, false, a..strokeWidth = r * .018..color = Colors.white.withValues(alpha: .85));
     }
     if (!devant) {
-      for (final (e, al) in [(1.22, .10), (1.12, .16)]) { k.drawCircle(o, r * e, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5..color = (nuit ? Colors.white : lavande).withValues(alpha: al)); }
-      k.drawCircle(o, r * 1.05, Paint()..color = (nuit ? lavande : peche).withValues(alpha: .28)..maskFilter = MaskFilter.blur(BlurStyle.normal, r * .22));
-      k.drawCircle(o, r, Paint()..shader = RadialGradient(center: const Alignment(-.25, -.5), radius: 1.1, colors: nuit ? const [Color(0xFF8C6BB0), Color(0xFF5B4384), Color(0xFF3A2A5C)] : const [Color(0xFFFFFFFF), Color(0xFFFFEAD9), Color(0xFFE9CDEF)]).createShader(Rect.fromCircle(center: o, radius: r)));
+      for (final (e, al) in [(1.22, .10), (1.12, .16)]) { k.drawCircle(o, r * e, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5..color = (nuit ? Colors.white : ton.choix).withValues(alpha: al)); }
+      k.drawCircle(o, r * 1.05, Paint()..color = (nuit ? lavande : ton.vif).withValues(alpha: .28)..maskFilter = MaskFilter.blur(BlurStyle.normal, r * .22));
+      k.drawCircle(o, r, Paint()..shader = RadialGradient(center: const Alignment(-.25, -.5), radius: 1.1, colors: nuit ? const [Color(0xFF8C6BB0), Color(0xFF5B4384), Color(0xFF3A2A5C)] : peau ? const [Color(0xFFFFFFFF), Color(0xFFFFEAD9), Color(0xFFE9CDEF)] : [Colors.white, ton.pale(.25), ton.pale(.55)]).createShader(Rect.fromCircle(center: o, radius: r)));
       arc(pi);
     } else {
       arc(0);
@@ -120,7 +120,7 @@ class _Verre extends CustomPainter {
     }
   }
   @override
-  bool shouldRepaint(_Verre a) => a.nuit != nuit;
+  bool shouldRepaint(_Verre a) => a.nuit != nuit || a.ton != ton;
 }
 
 

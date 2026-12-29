@@ -70,23 +70,22 @@ class Reveil {
 
 /// Le type d'un événement donne son logo 3D et sa couleur.
 enum Categorie {
-  cours('Cours', Color(0xFFBFDDEA), ['cours', 'classe', 'lecon', 'leçon', 'td', 'tp', 'maths', 'anglais', 'fac', 'ecole', 'école']),
-  devoir('Devoir', Color(0xFFFCE0BC), ['devoir', 'exercice', 'rendu', 'dossier', 'reviser', 'réviser', 'revision', 'révision', 'expose', 'exposé']),
-  examen('Examen', Color(0xFFDCCBEA), ['examen', 'partiel', 'concours', 'soutenance', 'oral', 'diplome', 'diplôme', 'interro']),
-  travail('Travail', Color(0xFFEBD3BE), ['travail', 'bureau', 'stage', 'entretien', 'boulot', 'job']),
-  reunion('Réunion', Color(0xFFE6CDF0), ['reunion', 'réunion', 'groupe', 'appel', 'rencontre', 'visio']),
-  voyage('Voyage', Color(0xFFF9CFDD), ['voyage', 'avion', 'train', 'vol', 'bus', 'gare', 'aeroport', 'aéroport', 'vacances', 'depart', 'départ']),
-  sante('Santé', Color(0xFFFAD0CC), ['dentiste', 'medecin', 'médecin', 'docteur', 'hopital', 'hôpital', 'rdv', 'pharmacie', 'sante', 'santé']),
-  ballon('Sport', Color(0xFFFFD9AE), ['sport', 'foot', 'basket', 'match', 'gym', 'course', 'piscine', 'entrainement', 'entraînement']),
-  anniversaire('Anniversaire', Color(0xFFFFE3B8), ['anniversaire', 'anniv', 'cadeau']),
-  fete('Fête', Color(0xFFD5E6F0), ['fete', 'fête', 'soiree', 'soirée', 'mariage', 'bapteme', 'baptême', 'concert']),
-  repas('Repas', Color(0xFFC9E2EC), ['repas', 'restaurant', 'cafe', 'café', 'dejeuner', 'déjeuner', 'diner', 'dîner', 'petit-dej']),
-  autre('Autre', Color(0xFFEFE3F5), []);
+  cours('Cours', ['cours', 'classe', 'lecon', 'leçon', 'td', 'tp', 'maths', 'anglais', 'fac', 'ecole', 'école']),
+  devoir('Devoir', ['devoir', 'exercice', 'rendu', 'dossier', 'reviser', 'réviser', 'revision', 'révision', 'expose', 'exposé']),
+  examen('Examen', ['examen', 'partiel', 'concours', 'soutenance', 'oral', 'diplome', 'diplôme', 'interro']),
+  travail('Travail', ['travail', 'bureau', 'stage', 'entretien', 'boulot', 'job']),
+  reunion('Réunion', ['reunion', 'réunion', 'groupe', 'appel', 'rencontre', 'visio']),
+  voyage('Voyage', ['voyage', 'avion', 'train', 'vol', 'bus', 'gare', 'aeroport', 'aéroport', 'vacances', 'depart', 'départ']),
+  sante('Santé', ['dentiste', 'medecin', 'médecin', 'docteur', 'hopital', 'hôpital', 'rdv', 'pharmacie', 'sante', 'santé']),
+  ballon('Sport', ['sport', 'foot', 'basket', 'match', 'gym', 'course', 'piscine', 'entrainement', 'entraînement']),
+  anniversaire('Anniversaire', ['anniversaire', 'anniv', 'cadeau']),
+  fete('Fête', ['fete', 'fête', 'soiree', 'soirée', 'mariage', 'bapteme', 'baptême', 'concert']),
+  repas('Repas', ['repas', 'restaurant', 'cafe', 'café', 'dejeuner', 'déjeuner', 'diner', 'dîner', 'petit-dej']),
+  autre('Autre', []);
 
   final String nom;
-  final Color couleur;
   final List<String> mots;
-  const Categorie(this.nom, this.couleur, this.mots);
+  const Categorie(this.nom, this.mots);
   String get image => 'assets/objets/$name.webp';
 
   /// Devine le logo d'après le titre : « Voyage à Bouaké » donne la valise.

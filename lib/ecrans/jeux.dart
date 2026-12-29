@@ -48,7 +48,7 @@ class _S extends ConsumerState<MesJeux> {
         ]))));
       }(),
       const SizedBox(height: 6),
-      Text('Au bout de 3 minutes sans gagner, Bubu te propose trois autres jeux.', textAlign: TextAlign.center, style: TextStyle(color: c.doux, fontSize: 14.5)),
+      Text('Au bout d\'une minute sans gagner, Bubu te propose trois autres jeux.', textAlign: TextAlign.center, style: TextStyle(color: c.doux, fontSize: 14.5)),
     ]);
   }
 }

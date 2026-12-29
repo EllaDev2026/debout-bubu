@@ -125,10 +125,10 @@ void main() {
     expect(b.sons.journal.last, 'arret'); expect(b.alarme!.phase, Phase.bravo); expect((b.etat.progression.serie, b.etat.progression.carottes), (7, 17));
     b.ctl.terminer(); expect(b.alarme, null); expect(b.service.quand, DateTime(2026, 12, 31, 6, 45)); b.conteneur.dispose();
   }));
-  test('après 3 minutes sans gagner, Bubu propose trois autres jeux, et ça sonne toujours', () => fakeAsync((a) {
-    final b = Banc(mardi); b.ctl.declencher(const Reveil(id: 9, choixJeu: 'memory')); b.ctl.jouer(); a.elapse(const Duration(seconds: 179)); expect(b.alarme!.jeu, 'memory');
+  test('après une minute sans gagner, Bubu propose trois autres jeux, et ça sonne toujours', () => fakeAsync((a) {
+    final b = Banc(mardi); b.ctl.declencher(const Reveil(id: 9, choixJeu: 'memory')); b.ctl.jouer(); a.elapse(const Duration(seconds: 59)); expect(b.alarme!.jeu, 'memory');
     a.elapse(const Duration(seconds: 2)); expect(b.alarme!.jeu, 'memory'); final p = b.alarme!.propositions; expect(p.toSet().length, 3); expect(p.contains('memory'), false); a.elapse(const Duration(minutes: 5)); expect(b.alarme!.propositions, p);
-    b.ctl.choisirJeu(p[1]); expect((b.alarme!.jeu, b.alarme!.tempsJoue, b.alarme!.propositions.length), (p[1], 0, 0)); a.elapse(const Duration(seconds: 181)); b.ctl.choisirJeu(p[1]); expect(b.alarme!.jeu, p[1]); expect(b.sons.journal.contains('arret'), false); expect(b.sons.journal.contains('volume 1.0'), true); b.conteneur.dispose();
+    b.ctl.choisirJeu(p[1]); expect((b.alarme!.jeu, b.alarme!.tempsJoue, b.alarme!.propositions.length), (p[1], 0, 0)); a.elapse(const Duration(seconds: 61)); b.ctl.choisirJeu(p[1]); expect(b.alarme!.jeu, p[1]); expect(b.sons.journal.contains('arret'), false); expect(b.sons.journal.contains('volume 1.0'), true); b.conteneur.dispose();
   }));
   test('un réveil unique se désactive après la victoire, un essai ne rapporte rien', () => fakeAsync((a) {
     final b = Banc(mardi); b.mag.enregistrerReveil(const Reveil(id: 77, jours: {})); b.ctl.declencher(b.etat.reveils.last, essai: true); b.ctl.jouer(); b.ctl.gagner(); expect(b.etat.progression.carottes, 12); b.ctl.terminer();

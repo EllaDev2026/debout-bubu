@@ -39,6 +39,6 @@ class _S extends State<_Calcul> {
     Points(points, but),
     Container(width: double.infinity, padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 16), decoration: BoxDecoration(color: context.c.carte, borderRadius: BorderRadius.circular(32)), child: FittedBox(fit: BoxFit.scaleDown, child: Text(question, style: titre(56, context.c.texte)))),
     const SizedBox(height: 16),
-    GridView.count(padding: EdgeInsets.zero, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), crossAxisCount: 2, childAspectRatio: 1.7, mainAxisSpacing: 12, crossAxisSpacing: 12, children: [for (final (i, n) in choix.indexed) Material(color: const [peche, lavande, ciel, Color(0xFFF6A9BC)][i], borderRadius: BorderRadius.circular(28), child: InkWell(key: ValueKey(n == juste ? 'bon' : 'faux$i'), borderRadius: BorderRadius.circular(28), onTap: () => touche(n), child: Center(child: Text('$n', style: titre(34, encre)))))]),
+    GridView.count(padding: EdgeInsets.zero, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(), crossAxisCount: 2, childAspectRatio: 1.7, mainAxisSpacing: 12, crossAxisSpacing: 12, children: [for (final (i, n) in choix.indexed) Material(color: context.c.ton.nuance(i), borderRadius: BorderRadius.circular(28), child: InkWell(key: ValueKey(n == juste ? 'bon' : 'faux$i'), borderRadius: BorderRadius.circular(28), onTap: () => touche(n), child: Center(child: Text('$n', style: titre(34, encre)))))]),
   ]);
 }

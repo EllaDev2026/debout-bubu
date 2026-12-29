@@ -37,6 +37,6 @@ class _S extends State<_Memory> {
   Widget build(BuildContext context) => AspectRatio(aspectRatio: 1, child: GridView.count(padding: EdgeInsets.zero, physics: const NeverScrollableScrollPhysics(), crossAxisCount: 4, mainAxisSpacing: 10, crossAxisSpacing: 10, children: [for (var i = 0; i < cartes.length; i++) _carte(context, i)]));
   Widget _carte(BuildContext c, int i) {
     final vu = montre || ouvertes.contains(i) || trouvees.contains(i);
-    return Semantics(button: true, label: vu ? cartes[i] : 'Carte ${i + 1}', child: GestureDetector(key: ValueKey('carte$i'), onTap: () => touche(i), child: AnimatedContainer(duration: const Duration(milliseconds: 220), decoration: BoxDecoration(color: vu ? (trouvees.contains(i) ? const Color(0xFFFFE3C2) : Colors.white) : lavande, borderRadius: BorderRadius.circular(20)), padding: const EdgeInsets.all(8), child: vu ? objet(cartes[i], 60) : const Icon(Icons.cruelty_free_rounded, color: Colors.white70, size: 30))));
+    return Semantics(button: true, label: vu ? cartes[i] : 'Carte ${i + 1}', child: GestureDetector(key: ValueKey('carte$i'), onTap: () => touche(i), child: AnimatedContainer(duration: const Duration(milliseconds: 220), decoration: BoxDecoration(color: vu ? (trouvees.contains(i) ? const Color(0xFFFFE3C2) : Colors.white) : context.c.choix, borderRadius: BorderRadius.circular(20)), padding: const EdgeInsets.all(8), child: vu ? objet(cartes[i], 60) : const Icon(Icons.cruelty_free_rounded, color: Colors.white70, size: 30))));
   }
 }

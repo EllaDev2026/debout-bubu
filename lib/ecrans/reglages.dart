@@ -6,6 +6,8 @@ import '../logique/magasin.dart';
 import '../services/sauvegarde.dart';
 import '../theme.dart';
 import '../widgets/kit.dart';
+import 'accueil.dart';
+import 'installer.dart';
 
 class EcranReglages extends ConsumerWidget {
   const EcranReglages({super.key});
@@ -13,6 +15,7 @@ class EcranReglages extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final r = ref.watch(magasinProvider.select((e) => e.reglages)), m = ref.read(magasinProvider.notifier), c = context.c;
     return PageSimple(nom: 'Réglages', enfants: [
+      if (aInstaller) ...[Bouton(texteInstaller, () => ouvrir(context, const Installer()), icone: Icons.add_to_home_screen_rounded), const SizedBox(height: 14)],
       Carte(child: TextFormField(initialValue: r.prenom, maxLength: 20, onChanged: (v) => m.regler(ref.read(magasinProvider).reglages.copie(prenom: v.trim())), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18, color: c.texte), decoration: const InputDecoration(labelText: 'Ton prénom', counterText: '', border: InputBorder.none))),
       const Intertitre('La couleur de l\'app'),
       ChoixTon(r.ton, (t) => m.regler(r.copie(ton: t))),

@@ -3,6 +3,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import '../modeles/modeles.dart';
+import 'navigateur.dart';
 import 'service_alarme.dart';
 
 abstract class Sons {
@@ -29,19 +30,19 @@ List<String> trieVoix(Iterable<(String nom, String langue)> toutes) {
 class SonsReels implements Sons {
   final _alarme = AudioPlayer(), _effet = AudioPlayer(), _tts = FlutterTts();
   final _langues = <String, String>{};
-  bool _pret = false, _sonne = false;
+  bool _pret = false, _sonne = false, _web = false;
   double _volume = .8;
   int _jeton = 0;
   String? _voix;
   Future<void> _essaie(Future<void> Function() f) async { try { await f(); } catch (e) { debugPrint('Son indisponible : $e'); } }
   @override
-  Future<void> alarme(String s, double v) => _essaie(() async { _volume = v; _sonne = true; if (surAndroid) { await canalAlarme.invokeMethod('sonner', {'son': fichierSon(s), 'volume': v}); return; } await _alarme.setReleaseMode(ReleaseMode.loop); await _alarme.play(AssetSource(Sonnerie.de(s).fichier), volume: v); });
+  Future<void> alarme(String s, double v) => _essaie(() async { _volume = v; _sonne = true; if (surAndroid) { await canalAlarme.invokeMethod('sonner', {'son': fichierSon(s), 'volume': v}); return; } _web = sonnerWeb(Sonnerie.de(s).fichier, v); if (_web) return; await _alarme.setReleaseMode(ReleaseMode.loop); await _alarme.play(AssetSource(Sonnerie.de(s).fichier), volume: v); });
   @override
   Future<void> volume(double v) => _essaie(() async { _volume = v; await _regle(v); });
   /// Sur Android, c'est le service du téléphone qui sonne : fermer l'app ne le coupe pas.
-  Future<void> _regle(double v) async { if (surAndroid) { await canalAlarme.invokeMethod('volume', v); } else { await _alarme.setVolume(v); } }
+  Future<void> _regle(double v) async { if (surAndroid) { await canalAlarme.invokeMethod('volume', v); } else if (_web) { volumeWeb(v); } else { await _alarme.setVolume(v); } }
   @override
-  Future<void> arreterAlarme() => _essaie(() async { _sonne = false; if (surAndroid) { await canalAlarme.invokeMethod('arreter'); return; } await _alarme.stop(); });
+  Future<void> arreterAlarme() => _essaie(() async { _sonne = false; if (surAndroid) { await canalAlarme.invokeMethod('arreter'); return; } if (_web) { _web = false; arreterWeb(); } await _alarme.stop(); });
   @override
   Future<void> effet(String n) => _essaie(() => _effet.play(AssetSource('sons/$n.wav'), volume: .6));
   @override

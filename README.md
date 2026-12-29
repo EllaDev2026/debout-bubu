@@ -7,10 +7,13 @@ Un réveil qui ne s'arrête que si on gagne un mini-jeu. Bubu, un lapin en feutr
 ## L'installer sur son téléphone
 **Android, le vrai réveil :** télécharge [debout-bubu.apk](https://github.com/EllaDev2026/debout-bubu/releases/download/apk/debout-bubu.apk), ouvre-le et accepte l'installation. Il est prévu pour sonner même si l'app est fermée.
 
-**iPhone, ou sans téléchargement :**
-1. Ouvre le lien avec Chrome (Android) ou Safari (iPhone).
-2. Dans le menu du navigateur, touche « Ajouter à l'écran d'accueil ».
-3. La nuit, laisse la page ouverte et le téléphone branché : la version web ne sonne pas si elle est fermée.
+**iPhone :**
+1. Ouvre https://debout-bubu.vercel.app dans Safari.
+2. Touche Partager, puis « Sur l'écran d'accueil », puis « Ajouter ».
+3. Ouvre Bubu avec sa nouvelle icône et règle tes réveils.
+4. La nuit, laisse Bubu ouvert, le téléphone branché et le son monté. L'écran reste allumé tout seul. Sur iPhone, Bubu ne sonne pas s'il est fermé.
+
+L'app montre aussi ces étapes : bouton « Installer » sur la première page et dans les réglages.
 
 ## Voir l'app en deux clics
 Double-clique sur `Lancer Debout Bubu.command` : l'app s'ouvre dans Chrome.

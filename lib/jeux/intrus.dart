@@ -37,7 +37,7 @@ class _S extends State<_Intrus> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, children: [
     Points(points, but),
-    AnimatedBuilder(animation: temps, builder: (_, __) => ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: 1 - temps.value, minHeight: 10, color: temps.value > .7 ? const Color(0xFFE76E6E) : lavande, backgroundColor: context.c.carte2))),
+    AnimatedBuilder(animation: temps, builder: (_, __) => ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: 1 - temps.value, minHeight: 10, color: temps.value > .7 ? const Color(0xFFE76E6E) : context.c.choix, backgroundColor: context.c.carte2))),
     const SizedBox(height: 16),
     AspectRatio(aspectRatio: 1, child: GridView.count(padding: EdgeInsets.zero, physics: const NeverScrollableScrollPhysics(), crossAxisCount: cote, mainAxisSpacing: 7, crossAxisSpacing: 7, children: [for (var i = 0; i < cote * cote; i++) Semantics(button: true, label: 'Image ${i + 1}', child: GestureDetector(key: ValueKey(i == intrus ? 'intrus' : 'img$i'), onTap: () => touche(i), child: Container(decoration: BoxDecoration(color: context.c.nuit ? context.c.carte : const Color(0xFFDCEBF2), borderRadius: BorderRadius.circular(16)), padding: const EdgeInsets.all(4), child: Transform.rotate(angle: angles[i], child: Transform.flip(flipX: i == intrus, child: objet(image, 50))))))])),
   ]);

@@ -61,7 +61,7 @@ class LabyrintheEtat extends State<_Laby> {
   Widget build(BuildContext context) => LayoutBuilder(builder: (_, b) {
     final g = b.maxWidth.clamp(0, 330).toDouble(), c = g / plan.n;
     Widget case_(int i, Widget w) => AnimatedPositioned(duration: const Duration(milliseconds: 230), curve: Curves.easeOut, left: i % plan.n * c, top: i ~/ plan.n * c, width: c, height: c, child: w);
-    Widget fleche(int d, IconData i, String s) => Padding(padding: const EdgeInsets.all(4), child: IconButton.filled(key: ValueKey('fleche$d'), tooltip: s, onPressed: () => va(d), icon: Icon(i, size: 30), style: IconButton.styleFrom(backgroundColor: lavande, foregroundColor: encre, fixedSize: const Size(60, 52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)))));
+    Widget fleche(int d, IconData i, String s) => Padding(padding: const EdgeInsets.all(4), child: IconButton.filled(key: ValueKey('fleche$d'), tooltip: s, onPressed: () => va(d), icon: Icon(i, size: 30), style: IconButton.styleFrom(backgroundColor: context.c.choix, foregroundColor: encre, fixedSize: const Size(60, 52), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)))));
     return Column(mainAxisSize: MainAxisSize.min, children: [
       GestureDetector(onPanStart: (_) => glisse = Offset.zero, onPanUpdate: (e) => glisse += e.delta, onPanEnd: (_) { if (glisse.distance > 18) va(glisse.dx.abs() > glisse.dy.abs() ? (glisse.dx > 0 ? 1 : 3) : (glisse.dy > 0 ? 2 : 0)); },
         child: Container(color: Colors.transparent, width: g, height: g, child: Stack(children: [

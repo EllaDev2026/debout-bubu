@@ -17,6 +17,11 @@ enum Ton {
   const Ton(this.nom, this.vif, this.choix, this.accent, this.agenda);
   /// La même couleur, plus ou moins mêlée de blanc : 0 = blanc, 1 = la couleur.
   Color pale(double t) => Color.lerp(Colors.white, vif, t)!;
+  /// La carte d'un type d'événement : toujours dans la couleur choisie, avec des nuances pour les distinguer.
+  Color nuance(int i) {
+    final h = HSLColor.fromColor(vif);
+    return h.withHue((h.hue + const [0, 12, -6, 6][i % 4]) % 360).withSaturation(h.saturation.clamp(0, .78)).withLightness(const [.84, .78, .88][i % 3]).toColor();
+  }
 }
 
 class Couleurs extends ThemeExtension<Couleurs> {
@@ -28,7 +33,7 @@ class Couleurs extends ThemeExtension<Couleurs> {
   static const jour = Couleurs(nuit: false, fond: [Color(0xFFFFFFFF), Color(0xFFFDF8F3), creme], carte: Colors.white, carte2: Color(0xFFF7EFE8), texte: encre, doux: Color(0xFF75647F), trait: Color(0xFFEADDD3), accent: Color(0xFF9A5DAB));
   static Couleurs jourDe(Ton t) => t == Ton.peche ? jour : Couleurs(nuit: false, ton: t, fond: [Colors.white, t.pale(.10), t.pale(.32)], carte: Colors.white, carte2: t.pale(.16), texte: const Color(0xFF26303C), doux: const Color(0xFF5C6876), trait: t.pale(.35), accent: t.accent);
   Color get choix => nuit ? lavande : ton.choix;
-  static const nuitee = Couleurs(nuit: true, fond: [Color(0xFF0A1040), Color(0xFF142068), Color(0xFF2D459C)], carte: Color(0xFF1F2C74), carte2: Color(0xFF2E3D8C), texte: Color(0xFFFFF7F0), doux: Color(0xFFC3CDF2), trait: Color(0xFF3F50A2), accent: Color(0xFFD9A9E6));
+  static Couleurs nuiteeDe(Ton t) => Couleurs(nuit: true, ton: t, fond: const [Color(0xFF0A1040), Color(0xFF142068), Color(0xFF2D459C)], carte: const Color(0xFF1F2C74), carte2: const Color(0xFF2E3D8C), texte: const Color(0xFFFFF7F0), doux: const Color(0xFFC3CDF2), trait: const Color(0xFF3F50A2), accent: const Color(0xFFD9A9E6));
   @override
   Couleurs copyWith() => this;
   @override
@@ -40,7 +45,7 @@ extension Raccourci on BuildContext { Couleurs get c => Theme.of(this).extension
 bool policeEnLigne = true;
 
 ThemeData themeDe(bool nuit, [Ton ton = Ton.peche]) {
-  final c = nuit ? Couleurs.nuitee : Couleurs.jourDe(ton);
+  final c = nuit ? Couleurs.nuiteeDe(ton) : Couleurs.jourDe(ton);
   final base = ThemeData(brightness: nuit ? Brightness.dark : Brightness.light, useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: c.choix, brightness: nuit ? Brightness.dark : Brightness.light, surface: c.carte, onSurface: c.texte, primary: c.accent));
   final t = policeEnLigne ? GoogleFonts.nunitoTextTheme(base.textTheme) : base.textTheme;

@@ -35,7 +35,7 @@ class _S extends ConsumerState<EditerReveil> {
         Puce('- 5 min', false, () => _decale(-5)), const SizedBox(width: 10), Puce('+ 5 min', false, () => _decale(5)),
       ]),
       const Intertitre('Les jours'),
-      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [for (var i = 1; i <= 7; i++) Flexible(child: Semantics(button: true, selected: r.jours.contains(i), label: const ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'][i - 1], excludeSemantics: true, child: InkResponse(key: ValueKey('jour$i'), onTap: () => met(r.copie(jours: r.jours.contains(i) ? ({...r.jours}..remove(i)) : {...r.jours, i})), child: AnimatedContainer(duration: const Duration(milliseconds: 150), width: 44, height: 44, alignment: Alignment.center, decoration: BoxDecoration(shape: BoxShape.circle, color: r.jours.contains(i) ? lavande : c.carte2), child: Text('LMMJVSD'[i - 1], style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: r.jours.contains(i) ? encre : c.texte))))))]),
+      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [for (var i = 1; i <= 7; i++) Flexible(child: Semantics(button: true, selected: r.jours.contains(i), label: const ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'][i - 1], excludeSemantics: true, child: InkResponse(key: ValueKey('jour$i'), onTap: () => met(r.copie(jours: r.jours.contains(i) ? ({...r.jours}..remove(i)) : {...r.jours, i})), child: AnimatedContainer(duration: const Duration(milliseconds: 150), width: 44, height: 44, alignment: Alignment.center, decoration: BoxDecoration(shape: BoxShape.circle, color: r.jours.contains(i) ? c.choix : c.carte2), child: Text('LMMJVSD'[i - 1], style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: r.jours.contains(i) ? encre : c.texte))))))]),
       const SizedBox(height: 10),
       Center(child: Text(r.jours.isEmpty && r.date != null ? DateFormat('EEEE d MMMM', 'fr').format(r.date!) : texteJours(r.jours), style: TextStyle(color: c.doux, fontWeight: FontWeight.w700, fontSize: 15))),
       if (r.evenement == null) ...[
@@ -47,7 +47,7 @@ class _S extends ConsumerState<EditerReveil> {
       const Intertitre('Le jeu pour l\'arrêter'),
       Wrap(spacing: 8, runSpacing: 8, children: [Puce('Le jeu du jour', r.choixJeu == null, () => met(r.copie(jeuDuJour: true))), for (final j in CatalogueJeux.tous) Puce(j.nom, r.choixJeu == j.id, () => met(r.copie(choixJeu: j.id)))]),
       const SizedBox(height: 10),
-      Text('Bloqué ? Au bout de 3 minutes, Bubu en propose d\'autres.', style: TextStyle(color: c.doux, fontSize: 14.5)),
+      Text('Bloqué ? Au bout d\'une minute, Bubu en propose d\'autres.', style: TextStyle(color: c.doux, fontSize: 14.5)),
       const Intertitre('La sonnerie'),
       Wrap(spacing: 8, runSpacing: 8, children: [for (final s in Sonnerie.toutes) Puce(s.nom, r.sonnerie == s.id, () { met(r.copie(sonnerie: s.id)); ref.read(sonsProvider).ecouter(s.id); })]),
       if (r.id != 0) Padding(padding: const EdgeInsets.only(top: 26), child: TextButton.icon(onPressed: () { mag.supprimerReveil(r.id); Navigator.pop(context); message(context, 'Réveil supprimé'); }, icon: const Icon(Icons.delete_outline_rounded), label: const Text('Supprimer ce réveil', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), style: TextButton.styleFrom(foregroundColor: c.nuit ? const Color(0xFFFFB3B3) : const Color(0xFFB23B3B)))),
@@ -86,7 +86,7 @@ class _Cadran extends CustomPainter {
   void paint(Canvas k, Size s) {
     final o = s.center(Offset.zero), r = s.width / 2 - 22, p = Paint()..style = PaintingStyle.stroke..strokeCap = StrokeCap.round;
     k.drawCircle(o, r, p..strokeWidth = 34..color = c.carte2);
-    k.drawArc(Rect.fromCircle(center: o, radius: r), -pi / 2, a, false, p..color = c.nuit ? lavande : const Color(0xFFD3AADF));
+    k.drawArc(Rect.fromCircle(center: o, radius: r), -pi / 2, a, false, p..color = c.nuit ? lavande : c.ton == Ton.peche ? const Color(0xFFD3AADF) : c.choix);
     for (var i = 0; i < 48; i++) { final g = i % 4 == 0, v = Offset(sin(i * pi / 24), -cos(i * pi / 24)); k.drawLine(o + v * (r - 26), o + v * (r - (g ? 36 : 31)), Paint()..strokeWidth = g ? 2.5 : 1.5..strokeCap = StrokeCap.round..color = c.doux.withValues(alpha: g ? .9 : .45)); }
   }
   @override

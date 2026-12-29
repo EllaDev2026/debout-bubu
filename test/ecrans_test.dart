@@ -1,3 +1,5 @@
+import 'package:debout_bubu/ecrans/installer.dart';
+import 'package:flutter/foundation.dart';
 import 'package:debout_bubu/jeux/catalogue.dart';
 import 'package:debout_bubu/logique/magasin.dart';
 import 'package:debout_bubu/modeles/modeles.dart';
@@ -48,6 +50,17 @@ void main() {
   testWidgets('visite complète, nuit, grand téléphone', (t) => visite(t, heure: DateTime(2026, 12, 29, 21), taille: const Size(412, 915)));
   testWidgets('visite complète, texte agrandi', (t) => visite(t, texte: 1.3));
   testWidgets('bienvenue enregistre le prénom', (t) async { final b = await lance(t, accueil: false); await t.enterText(find.byType(TextField), 'Awa'); await va(t, find.text('Commencer')); expect(b.etat.reglages.prenom, 'Awa'); expect(find.text('Bonjour Awa'), findsOneWidget); await range(t, b); });
+  testWidgets('le guide d\'installation suit le téléphone', (t) async {
+    aInstaller = true;
+    for (final (p, n, oui, non) in [(TargetPlatform.iOS, 'iPhone', 'Sur iPhone', 'Sur Android'), (TargetPlatform.android, 'Android', 'Sur Android', 'Sur iPhone')]) {
+      debugDefaultTargetPlatformOverride = p;
+      final b = await lance(t, accueil: false); await va(t, find.text('Installer sur mon $n')); expect(find.text(oui), findsOneWidget); expect(find.text(non), findsNothing); await range(t, b);
+    }
+    debugDefaultTargetPlatformOverride = null; aInstaller = false;
+  });
+  testWidgets('les cartes d\'événement prennent la couleur choisie', (t) async {
+    for (final ton in Ton.values) { for (final k in Categorie.values) { final h = HSLColor.fromColor(ton.nuance(k.index)).hue - HSLColor.fromColor(ton.vif).hue; expect(h.abs() < 14, true, reason: '$ton $k'); } }
+  });
   testWidgets('à midi Bubu mange dans son salon', (t) async { final b = await lance(t, heure: DateTime(2026, 12, 29, 12, 30)); await va(t, find.byKey(const ValueKey('onglet3'))); expect(find.text('Il mange'), findsOneWidget); expect(t.widget<Bubu>(find.byWidgetPredicate((w) => w is Bubu)).humeur, Humeur.mange); await range(t, b); });
   testWidgets('le mode nuit suit l\'heure', (t) async { for (final (h, n) in [(0, true), (2, true), (3, false), (12, false), (17, false), (18, true)]) { final b = Banc(DateTime(2026, 12, 29, h)); expect(b.conteneur.read(nuitProvider), n); b.conteneur.dispose(); } });
 }

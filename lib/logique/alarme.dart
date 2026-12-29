@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../jeux/catalogue.dart';
 import '../modeles/modeles.dart';
+import '../services/navigateur.dart';
 import '../services/service_alarme.dart';
 import '../services/sons.dart';
 import 'magasin.dart';
@@ -33,14 +34,14 @@ class AlarmeEnCours {
   final bool change, essai;
   final Victoire? victoire;
   final Motif motif; // ce que Bubu annonce : l'école, le travail...
-  final List<String> propositions; // les autres jeux proposés au bout de 3 minutes
+  final List<String> propositions; // les autres jeux proposés au bout d'une minute
   const AlarmeEnCours({required this.reveil, required this.jeu, this.phase = Phase.sonnerie, this.refus = 0, this.tempsJoue = 0, this.change = false, this.essai = false, this.victoire, this.motif = const Motif(null), this.propositions = const []});
   bool get sonne => phase != Phase.bravo;
   AlarmeEnCours copie({Phase? phase, int? refus, int? tempsJoue, String? jeu, bool? change, Victoire? victoire, List<String>? propositions}) => AlarmeEnCours(reveil: reveil, essai: essai, motif: motif, propositions: propositions ?? this.propositions, phase: phase ?? this.phase, refus: refus ?? this.refus, tempsJoue: tempsJoue ?? this.tempsJoue, jeu: jeu ?? this.jeu, change: change ?? this.change, victoire: victoire ?? this.victoire);
 }
 
 class ControleAlarme extends Notifier<AlarmeEnCours?> {
-  static const limite = 180, inactivite = 15; // secondes
+  static const limite = 60, inactivite = 15; // secondes
   Timer? _seconde;
   int _total = 0, _calme = 0, _tour = 0;
   String get _prenom => ref.read(magasinProvider).reglages.prenom;
@@ -59,6 +60,8 @@ class ControleAlarme extends Notifier<AlarmeEnCours?> {
     final e = ref.read(magasinProvider), m = ref.read(horlogeProvider)(), p = prochainDe(e, m);
     service.programmer(p?.quand, () => p == null ? null : declencher(p.reveil));
     service.prevoir(prevus(e, m));
+    // Dans un navigateur, l'écran reste allumé tant qu'un réveil est prévu : une page endormie ne sonne pas.
+    garderEcranAllume(p != null, Sonnerie.de(p?.reveil.sonnerie ?? '').fichier);
   }
   /// L'app vient de s'ouvrir ou de revenir : si le téléphone sonne déjà, on montre l'alarme.
   Future<void> verifie() async {
