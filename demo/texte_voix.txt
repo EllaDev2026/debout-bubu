@@ -1,4 +1,4 @@
-Coucou ! Moi, c'est Ella Michelle. Voici Debout Bubu, le réveil qui t'empêche de te rendormir !
+Coucou ! Moi, c'est Bubu, ton réveil qui t'empêche de te rendormir !
 
 Le réveil sonne, tu l'éteins, tu te rendors... et tu es en retard. Avec Bubu, pour couper la sonnerie, il faut gagner un mini-jeu !
 
@@ -6,6 +6,6 @@ Le réveil sonne, tu l'éteins, tu te rendors... et tu es en retard. Avec Bubu, 
 
 Un devoir ? Dans « Événements », active « Me réveiller pour ça ». Donne ton temps de préparation et de trajet : Bubu calcule l'heure. Même si l'école est loin, tu arrives à temps !
 
-Pour l'installer, ouvre le lien sur ton téléphone, puis touche « Ajouter à l'écran d'accueil ». Garde la page ouverte la nuit pour que Bubu sonne.
+Pour l'installer, ouvre le lien sur ton téléphone. Sur iPhone, touche « Sur l'écran d'accueil » et garde-moi ouvert la nuit. Sur Android, télécharge-moi !
 
 Pour plus d'informations, n'hésite pas à m'écrire. Abonne-toi, like et repartage ! Dans la vie comme dans le code, chaque bug est une leçon !
