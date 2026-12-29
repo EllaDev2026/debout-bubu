@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
       - name: Tester le serveur
-        run: node --test serveur/
+        run: node --test serveur/*.test.js
       - name: Installer Flutter
         run: |
           git clone --depth 1 -b 3.38.10 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
