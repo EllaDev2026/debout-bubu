@@ -53,3 +53,9 @@ node_modules/
 *.keystore
 *.jks
 key.properties
+
+# Vidéo de démo : gardée sur l'ordinateur
+/demo/*.mp4
+/demo/*.mp3
+/demo/*.png
+/demo/montage/
