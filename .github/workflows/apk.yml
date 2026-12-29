@@ -30,8 +30,8 @@ jobs:
       - name: Tester l'app
         run: flutter test
       # La même signature à chaque fois, pour pouvoir installer une mise à jour par-dessus l'ancienne.
-      - uses: actions/cache@v4
-        with: { path: ~/.android/debug.keystore, key: signature-debout-bubu }
+      - run: bash outils/signature.sh
+        env: { SIGNATURE: '${{ secrets.BUBU_SIGNATURE }}' }
       - run: flutter build apk --release --target-platform android-arm,android-arm64
       - run: cp build/app/outputs/flutter-apk/app-release.apk debout-bubu.apk
       - name: Publier
