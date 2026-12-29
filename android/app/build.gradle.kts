@@ -8,8 +8,10 @@ plugins {
 android {
     namespace = "com.ella.debout_bubu"
     compileSdk = flutter.compileSdkVersion
-    // Pas de code C++ dans l'app : on évite de télécharger le NDK (plus de 2 Go).
-    externalNativeBuild { cmake { path = null } }
+    // Le NDK (plus de 2 Go) retire les symboles de débogage : sans lui, l'APK pèse 295 Mo.
+    // Il est utilisé sur GitHub, et évité sur l'ordinateur pour économiser la place.
+    if (System.getenv("CI") != null) ndkVersion = flutter.ndkVersion
+    else externalNativeBuild { cmake { path = null } }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

@@ -5,6 +5,9 @@ Un réveil qui ne s'arrête que si on gagne un mini-jeu. Bubu, un lapin en feutr
 **Essayer l'app : https://debout-bubu.vercel.app**
 
 ## L'installer sur son téléphone
+**Android, le vrai réveil :** télécharge [debout-bubu.apk](https://github.com/EllaDev2026/debout-bubu/releases/download/apk/debout-bubu.apk), ouvre-le et accepte l'installation. Il est prévu pour sonner même si l'app est fermée.
+
+**iPhone, ou sans téléchargement :**
 1. Ouvre le lien avec Chrome (Android) ou Safari (iPhone).
 2. Dans le menu du navigateur, touche « Ajouter à l'écran d'accueil ».
 3. La nuit, laisse la page ouverte et le téléphone branché : la version web ne sonne pas si elle est fermée.
@@ -60,11 +63,11 @@ Les quatre sonneries sont calculées par `outils/rendus/sons.py` et les images 3
 
 Le code voyage dans l'en-tête `Authorization: Bearer BUBU-...`. Sur Vercel, le projet doit être relié à un espace **Blob privé**. Sur l'ordinateur, `outils/serveur.js` écrit dans le dossier `.sauvegardes`.
 
-    node --test serveur/   # les tests du serveur
+    node --test serveur/*.test.js   # les tests du serveur
 
 ## Publication
 - **Site** : Vercel lance `outils/construire-site.sh` à chaque envoi sur `main`.
-- **APK Android** : `flutter build apk --release` (la fabrication automatique par GitHub Actions n'est pas encore activée).
+- **APK Android** : à chaque envoi sur `main`, GitHub Actions (`.github/workflows/apk.yml`) lance les tests, fabrique `debout-bubu.apk` et le range dans les « Releases ».
 
 ## Bon à savoir
 - La version web sonne seulement si la page est ouverte : un navigateur ne peut pas réveiller un téléphone. Pour un vrai réveil, il faut l'APK.
