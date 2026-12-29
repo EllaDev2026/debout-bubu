@@ -18,7 +18,14 @@ object Agenda {
     private const val SONNE = "sonne"
     private fun boite(c: Context) = c.createDeviceProtectedStorageContext().getSharedPreferences("alarme", Context.MODE_PRIVATE)
 
-    fun ranger(c: Context, liste: JSONArray) { boite(c).edit().putString(LISTE, liste.toString()).commit(); armer(c) }
+    private const val FAIT = "fait"
+    /** Retient l'heure de la dernière sonnerie partie. */
+    fun faite(c: Context, quand: Long) { boite(c).edit().putLong(FAIT, quand).commit() }
+    /** Une sonnerie en retard de moins de 2 minutes et pas encore partie. */
+    private fun enRetard(c: Context, p: JSONObject, m: Long) = !p.getBoolean("rappel") && p.getLong("quand").let { it <= m && it > m - 120_000 && it > boite(c).getLong(FAIT, 0) }
+
+    /** La nouvelle liste remplace l'ancienne, mais n'efface jamais une sonnerie qui allait partir. */
+    fun ranger(c: Context, liste: JSONArray) { val m = System.currentTimeMillis(); for (p in liste(c)) if (enRetard(c, p, m)) liste.put(p); boite(c).edit().putString(LISTE, liste.toString()).commit(); armer(c) }
     private fun liste(c: Context): List<JSONObject> = try { JSONArray(boite(c).getString(LISTE, "[]")).let { l -> (0 until l.length()).map { l.getJSONObject(it) } } } catch (e: Exception) { emptyList() }
 
     /** Confie au téléphone la prochaine sonnerie et le prochain rappel. Les suivants seront armés à leur tour. */
@@ -28,7 +35,7 @@ object Agenda {
             val gestion = c.getSystemService(AlarmManager::class.java)
             val vide = PendingIntent.getBroadcast(c, if (rappel) 2 else 1, Intent(c, Declencheur::class.java), PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE)
             if (vide != null) gestion.cancel(vide)
-            val p = liste(c).filter { it.getBoolean("rappel") == rappel && it.getLong("quand") > m }.minByOrNull { it.getLong("quand") } ?: continue
+            val p = liste(c).filter { it.getBoolean("rappel") == rappel && (it.getLong("quand") > m || enRetard(c, it, m)) }.minByOrNull { it.getLong("quand") } ?: continue
             val action = PendingIntent.getBroadcast(c, if (rappel) 2 else 1, Intent(c, Declencheur::class.java).putExtra("prevu", p.toString()), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             val quand = p.getLong("quand")
             try {
@@ -64,6 +71,7 @@ class Declencheur : BroadcastReceiver() {
             if (prevu.getBoolean("rappel")) {
                 c.getSystemService(NotificationManager::class.java).notify(prevu.getLong("quand").hashCode(), Agenda.notification(c, "rappel").setContentTitle(prevu.getString("titre")).setContentText(prevu.getString("texte")).setAutoCancel(true).build())
             } else {
+                Agenda.faite(c, prevu.getLong("quand"))
                 val s = Intent(c, Sonnerie::class.java).putExtra("id", prevu.getLong("id")).putExtra("son", prevu.getString("son")).putExtra("texte", prevu.getString("texte"))
                 if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s) else c.startService(s)
             }

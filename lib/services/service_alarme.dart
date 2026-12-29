@@ -44,6 +44,25 @@ bool get surAndroid => !kIsWeb && defaultTargetPlatform == TargetPlatform.androi
 
 class ServiceAlarmeAndroid extends ServiceAlarmeDansApp {
   ServiceAlarmeAndroid(super.horloge);
+  static const secours = Duration(seconds: 5);
+  /// C'est le téléphone qui sonne, jamais l'app en premier : en arrière-plan, Android interdit à l'app
+  /// de lancer le son, et reprogrammer trop tôt annulerait l'alarme du téléphone. L'app attend donc
+  /// qu'il sonne pour montrer l'écran, et ne prend le relais qu'après 5 secondes de silence.
+  @override
+  void programmer(DateTime? quand, void Function() sonner) {
+    annuler();
+    if (quand == null) return;
+    var demande = false;
+    late final Timer t;
+    t = _t = Timer.periodic(const Duration(seconds: 1), (_) async {
+      if (demande || horloge().isBefore(quand)) return;
+      demande = true;
+      final id = await enCours();
+      demande = false;
+      if (!t.isActive || (id == null && horloge().isBefore(quand.add(secours)))) return;
+      annuler(); sonner();
+    });
+  }
   @override
   void prevoir(List<Prevu> l) => canalAlarme.invokeMethod('prevoir', [for (final p in l) p.toJson()]).catchError((Object e) { debugPrint('Alarme Android : $e'); });
   @override

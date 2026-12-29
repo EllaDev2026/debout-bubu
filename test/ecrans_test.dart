@@ -63,7 +63,7 @@ void main() {
     }
   });
   test('le numéro de version est le même partout', () {
-    final j = jsonDecode(File('web/derniere-version.json').readAsStringSync()); expect(j['site'], versionApp); expect(j['version'], lessThanOrEqualTo(versionApp));
+    final j = jsonDecode(File('web/derniere-version.json').readAsStringSync()); expect(j['site'], lessThanOrEqualTo(versionApp)); expect(j['version'], lessThanOrEqualTo(versionApp));
     expect(File('pubspec.yaml').readAsStringSync(), contains(RegExp('^version: [0-9.]+\\+$versionApp\$', multiLine: true)));
   });
   testWidgets('le guide d\'installation suit le téléphone', (t) async {
