@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Debout Bubu, format téléphone",
+  "version": "1.0",
+  "description": "Ouvre Debout Bubu dans un téléphone, sur l'ordinateur.",
+  "action": {
+    "default_title": "Ouvrir Debout Bubu"
+  },
+  "background": {
+    "service_worker": "fond.js"
+  },
+  "icons": {
+    "192": "icone.png"
+  }
+}
