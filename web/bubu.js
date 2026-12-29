@@ -16,6 +16,16 @@
   })();
   const lecteur = new Audio(blanc); lecteur.loop = true; lecteur.setAttribute('playsinline', '');
   const joue = () => lecteur.play().catch(() => {});
+  // Sur l'écran verrouillé, « pause » ne doit pas arrêter la sonnerie : seul le jeu l'arrête.
+  try { if (iphone) { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Debout Bubu', artist: 'Bubu veille sur ton réveil' }); navigator.mediaSession.setActionHandler('pause', () => { if (voulu) joue(); else lecteur.pause(); }); navigator.mediaSession.setActionHandler('play', joue); } } catch (e) {}
+  // L'iPhone refuse tout son tant qu'on n'a pas touché la page depuis son ouverture : on le demande.
+  let mot, touche = false;
+  const demande = () => {
+    if (!iphone || touche || mot || !(veiller || voulu)) return;
+    mot = document.createElement('div'); mot.id = 'bubu-son'; mot.setAttribute('role', 'status'); mot.textContent = '🔔 Touche l\'écran pour activer le son du réveil';
+    mot.style.cssText = 'position:fixed;z-index:9999;left:16px;right:16px;top:calc(env(safe-area-inset-top) + 12px);padding:16px;border-radius:26px;background:#3b2a48;color:#fff;font:700 17px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none';
+    document.body.append(mot);
+  };
   const ecran = async () => {
     if (!veiller || document.visibilityState !== 'visible' || !navigator.wakeLock || (verrou && !verrou.released)) return;
     try { verrou = await navigator.wakeLock.request('screen'); if (!veiller) verrou.release(); } catch (e) { verrou = null; }
@@ -23,6 +33,7 @@
   const reveille = () => { if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); };
   // Un navigateur n'autorise le son qu'après un toucher : le premier toucher prépare la sonnerie de la nuit.
   const geste = () => {
+    touche = true; mot?.remove(); mot = null;
     try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.onstatechange = () => { if (voulu) reveille(); }; } reveille(); } catch (e) {}
     if (lecteur.paused && (iphone || secours)) joue();
     // La voix aussi doit être autorisée par un toucher.
@@ -35,7 +46,7 @@
     if (document.visibilityState === 'visible') { ecran(); reveille(); if (iphone && ctx) joue(); if (voulu) verifie(); }
     else if (!veiller && !voulu) lecteur.pause();
   });
-  const charge = (url) => sons[url] ??= fetch(url).then((r) => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).catch((e) => { delete sons[url]; throw e; });
+  const charge = (url) => sons[url] ??= fetch(url).then((r) => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then((b) => { sons[url].blob = URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); return b; }).catch((e) => { delete sons[url]; throw e; });
   const decode = async (url) => { const b = await charge(url); return b.lu ??= await ctx.decodeAudioData(b.slice(0)); };
   const lance = async (url, volume, boucle) => {
     const b = await decode(url), g = ctx.createGain(), s = ctx.createBufferSource();
@@ -59,7 +70,8 @@
     dernier = ctx ? ctx.currentTime : -1;
     if (vivant) { rates = 0; if (secours) { secours = false; lecteur.src = blanc; if (iphone) joue(); else lecteur.pause(); } return; }
     verifie();
-    if (++rates >= 2) { if (!secours) { secours = true; lecteur.src = voulu.url; } lecteur.volume = voulu.volume; if (lecteur.paused) joue(); }
+    // Bubu en arrière-plan (WhatsApp ouvert...) : l'iPhone n'y laisse vivre que le lecteur.
+    if (++rates >= 2 || document.hidden) { if (!secours) { secours = true; lecteur.src = sons[voulu.url]?.blob ?? voulu.url; } lecteur.volume = voulu.volume; if (lecteur.paused) joue(); }
   };
   const arreter = () => {
     voulu = null; clearInterval(garde); coupe(source); source = gain = null; rates = 0;
@@ -67,8 +79,8 @@
   };
   window.bubu = {
     installe: () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches,
-    veiller: (oui, url) => { veiller = oui; if (oui) { ecran(); if (url) charge(url).catch(() => {}); if (iphone && ctx && lecteur.paused) joue(); } else { verrou?.release().catch(() => {}); verrou = null; } },
-    sonner: (url, volume) => { arreter(); coupe(petit); voulu = { url, volume }; dernier = -1; verifie(); garde = setInterval(surveille, 1000); return true; },
+    veiller: (oui, url) => { veiller = oui; if (oui) { ecran(); demande(); if (url) charge(url).catch(() => {}); if (iphone && ctx && lecteur.paused) joue(); } else { verrou?.release().catch(() => {}); verrou = null; } },
+    sonner: (url, volume) => { arreter(); coupe(petit); voulu = { url, volume }; dernier = -1; demande(); verifie(); if (document.hidden) surveille(); garde = setInterval(surveille, 1000); return true; },
     volume: (v) => { if (voulu) voulu.volume = v; if (gain) gain.gain.value = v; if (secours) lecteur.volume = v; },
     arreter,
     // Les petits sons et l'aperçu des sonneries.

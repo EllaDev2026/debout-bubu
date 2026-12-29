@@ -18,7 +18,7 @@ L'app montre aussi ces étapes : bouton « Installer » sur la première page et
 ## Les mises à jour
 - **iPhone (et site) :** rien à réinstaller. Fermer Bubu, le rouvrir, et la nouvelle version est là.
 - **Android :** toucher « Mettre à jour » dans l'app, puis ouvrir le fichier téléchargé.
-- **Pour annoncer une nouveauté :** augmenter le numéro dans `lib/version.dart`, `web/derniere-version.json` et `pubspec.yaml` (après le `+`). L'app affiche alors « Bubu a une nouveauté ! ».
+- **Pour annoncer une nouveauté :** augmenter le numéro dans `lib/version.dart`, `web/derniere-version.json` et `pubspec.yaml` (après le `+`). Dans le fichier json, `site` prévient les iPhone et `version` prévient les Android : on ne change `version` que si Android a besoin de la nouveauté. L'app affiche alors « Bubu a une nouveauté ! ».
 
 ## Voir l'app en deux clics
 Double-clique sur `Lancer Debout Bubu.command` : l'app s'ouvre dans Chrome.

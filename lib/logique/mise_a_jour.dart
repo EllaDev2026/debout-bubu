@@ -16,7 +16,7 @@ final derniereVersionProvider = Provider<Future<int?> Function()>((ref) => () as
   try {
     final u = (kIsWeb ? Uri.base : Uri.parse(adresseSite)).resolve('/derniere-version.json');
     final r = await http.get(u).timeout(const Duration(seconds: 10));
-    return r.statusCode == 200 ? (jsonDecode(r.body) as Map)['version'] as int : null;
+    return r.statusCode == 200 ? (jsonDecode(r.body) as Map)[kIsWeb ? 'site' : 'version'] as int : null;
   } catch (_) { return null; }
 });
 
