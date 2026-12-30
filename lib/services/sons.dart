@@ -72,10 +72,11 @@ class SonsReels implements Sons {
     final v = l.contains(voix) ? voix : l.firstOrNull;
     if (v != null && v != _voix) { await _tts.setVoice({'name': v, 'locale': _langues[v]!}); _voix = v; }
     await _tts.stop();
+    // On écrit Bubu, mais on dit « Boubou ».
     // La sonnerie baisse pendant que Bubu parle, pour qu'on l'entende bien.
     // Dans un navigateur, on attend que la voix parte vraiment : l'iPhone peut la bloquer.
     if (_sonne && !kIsWeb) await _regle(_volume * .25);
-    try { await _tts.speak(p).timeout(const Duration(seconds: 9), onTimeout: () => null); } finally { if (_sonne && j == _jeton) await _regle(_volume); }
+    try { await _tts.speak(p.replaceAll('Bubu', 'Boubou')).timeout(const Duration(seconds: 9), onTimeout: () => null); } finally { if (_sonne && j == _jeton) await _regle(_volume); }
   });
   @override
   Future<void> silence() => _essaie(() async { _jeton++; await _tts.stop(); if (_sonne) await _regle(_volume); });
